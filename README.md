@@ -53,6 +53,10 @@ Base URL: `https://www.themealdb.com/api/json/v1/1`
 
 The provider documents key `1` for development or educational use. This is an educational MVP, not a commercial release. Reassess provider conditions before expanding the audience. The public key is not a secret. The recipe integration uses no private credentials.
 
+## Instructor feedback
+
+The MVP earned 120/120. The instructor highlighted the reusable recipe card, dynamic routing, discovery filters that survive Back navigation, storage recovery, abortable API requests, responsive layout, accessibility, and the nine original tests. The final project preserves those features and extends the same testing and accessibility patterns to authentication.
+
 ## Authentication and security
 
 The React client uses Vite, React Router and two Context providers. `AuthContext` checks the same-origin `/api/auth` endpoint when the app loads and keeps only profile and expiration data in memory. Protected account routes wait for this check and redirect anonymous users to login. Saved recipes and meal planning remain available to guests and use the existing browser storage format.

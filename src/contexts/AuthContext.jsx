@@ -40,7 +40,10 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     if (!session) return;
-    const timeout = setTimeout(() => setSession(null), Math.max(0, session.expiresAt - Date.now()));
+    const timeout = setTimeout(() => {
+      setSession(null);
+      setNotice('Your session expired. Log in again.');
+    }, Math.max(0, session.expiresAt - Date.now()));
     return () => clearTimeout(timeout);
   }, [session]);
 

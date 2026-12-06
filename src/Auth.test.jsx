@@ -85,6 +85,7 @@ test('a session check failure can be retried and an expired session locks the pr
     expect(screen.getByRole('heading', { name: 'Your account' })).toBeVisible();
     await act(async () => vi.runOnlyPendingTimersAsync());
     expect(screen.getByRole('heading', { name: 'Log in' })).toBeVisible();
+    expect(screen.getByRole('status')).toHaveTextContent('Your session expired.');
   } finally {
     vi.useRealTimers();
   }
